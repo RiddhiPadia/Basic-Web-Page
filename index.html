@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample HTML Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Sample Page</h1>
+    </header>
+
+    <nav>
+        <button id="hamburger" aria-label="Toggle menu">☰</button>
+        <ul class="nav-menu">
+            <li><a href="#Aboutme">Section 1</a></li>
+            <li><a href="#Projects">Section 2</a></li>
+            <li><a href="#Lists">Section 3</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="Aboutme">
+            <h2>Section 1</h2>
+            <p>This is the first section of the sample page.</p>
+        </section>
+        <section id="Projects">
+            <div class="filter-buttons">
+                <button onclick="filterProjects('all')">All</button>
+                <button onclick="filterProjects('web')">Web</button>
+                <button onclick="filterProjects('design')">Design</button>
+            </div>
+            <article data-category="web">
+                <h2>Project 1</h2>
+                <p>This is a description of Project 1.</p>
+            </article>
+            <figure>
+                <img src="project1.jpg" alt="Screenshot of Project 1" onclick="openLightbox('project1.jpg')">
+                <figcaption>Figure 1: Screenshot of Project 1</figcaption>
+            </figure>
+            <article data-category="design">
+                <h2>Project 2</h2>
+                <p>This is a description of Project 2.</p>
+            </article>
+            <figure>
+                <img src="project2.jpg" alt="Screenshot of Project 2" onclick="openLightbox('project2.jpg')">
+                <figcaption>Figure 2: Screenshot of Project 2</figcaption>
+            </figure>
+            <article data-category="web">
+                <h2>Project 3</h2>
+                <p>This is a description of Project 3.</p>
+            </article>
+            <figure>
+                <img src="project3.jpg" alt="Screenshot of Project 3" onclick="openLightbox('project3.jpg')">
+                <figcaption>Figure 3: Screenshot of Project 3</figcaption>
+            </figure>
+        </section>
+        <section id="Lists">
+            <h2>Section 3</h2>
+           <ul><li>List item 1</li><li>List item 2</li></ul>
+           Ordered List:
+               <ol>
+                   <li>First item</li>
+                   <li>Second item</li>
+               </ol>
+        </section>
+    </main>
+
+    <section id="ContactMe">
+        <h2>Contact Me</h2>
+        <form action="/submit" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+            <label for="comment">Comment:</label>
+            <textarea type="text" id="comment" name="comment" required></textarea>
+            <br>
+            <input type="submit" value="Submit">
+        </form>
+
+    </section>
+    <div id="lightbox" class="lightbox">
+        <span id="close">&times;</span>
+        <img id="lightbox-img" alt="">
+    </div>
+    <footer>
+        <p>&copy; 2024 Sample Page. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

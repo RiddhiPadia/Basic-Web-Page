@@ -1,0 +1,137 @@
+/* Reset and base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+	margin: 0;
+	font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.6;
+	color: #263238;
+	background: #f7f8fa;
+}
+
+/* Header */
+header {
+	background: linear-gradient(135deg, #4b79a1 0%, #283e51 100%);
+	color: #fff;
+	padding: 3rem 1rem;
+	text-align: center;
+}
+header h1 { margin: 0; font-size: 1.9rem; font-weight: 600; }
+
+/* Navigation */
+nav {
+	background: #ffffff;
+	border-bottom: 1px solid #e6e9ee;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+#hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: .5rem;
+}
+.nav-menu { list-style: none; margin: 0; padding: .5rem 1rem; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.nav-menu li { margin: 0; }
+.nav-menu a {
+  text-decoration: none;
+  color: #2b4865;
+  padding: .45rem .75rem;
+  border-radius: 6px;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-menu a:hover, .nav-menu a:focus { background: #f0f4f8; color: #173047; outline: none; }
+
+/* Projects */
+article p { margin: .5rem 0; }
+.filter-buttons { margin-bottom: 1rem; }
+.filter-buttons button {
+  background: #e5e7eb;
+  border: none;
+  padding: .5rem 1rem;
+  margin-right: .5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.filter-buttons button:hover { background: #d1d5db; }
+figure { margin: 0; padding: 0; display: flex; gap: .75rem; align-items: flex-start; flex-wrap: wrap; }
+figure img { max-width: 320px; width: 100%; height: auto; border-radius: 6px; display: block; cursor: pointer; }
+figcaption { color: #6b7280; font-size: .9rem; }
+
+/* Lists */
+#Lists ul, #Lists ol { margin: .5rem 0 0 1.25rem; }
+#Lists li { margin: .35rem 0; }
+
+/* Form styles */
+form { display: block; margin-top: .5rem; }
+label { display: block; font-weight: 600; margin: .5rem 0 .25rem; }
+input[type="text"], input[type="email"], textarea {
+	width: 100%;
+	padding: .6rem .75rem;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: #fff;
+	font-size: 1rem;
+}
+textarea { min-height: 100px; resize: vertical; }
+input[type="submit"] {
+	background: #2563eb;
+	color: #fff;
+	border: none;
+	padding: .6rem 1rem;
+	border-radius: 6px;
+	cursor: pointer;
+	margin-top: .5rem;
+	font-weight: 600;
+}
+input[type="submit"]:hover { background: #1e40af; }
+
+/* Footer */
+footer { text-align: center; padding: 1rem; color: #6b7280; font-size: .95rem; }
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+.lightbox img { max-width: 90%; max-height: 90%; }
+#close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Focus states for accessibility */
+a:focus, input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(37,99,235,0.15); outline: none; }
+
+/* Responsive layout for larger screens */
+@media (min-width: 900px) {
+	main { display: grid; grid-template-columns: 1fr 340px; gap: 1rem; align-items: start; }
+	#ContactMe { grid-column: 2; }
+}
+
+/* Small tweaks for narrow screens */
+@media (max-width: 480px) {
+	header { padding: 2rem .75rem; }
+	nav ul { padding: .5rem; gap: .5rem; }
+	header h1 { font-size: 1.4rem; }
+  #hamburger { display: block; }
+  .nav-menu { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #e6e9ee; }
+  .nav-menu.active { display: flex; }
+}
